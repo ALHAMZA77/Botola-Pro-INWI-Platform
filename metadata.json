@@ -1,0 +1,6 @@
+{
+  "name": "Botola Pro Inwi 2027/28",
+  "description": "Proposed 2027/28 fixture programme — 16 clubs, 30 rounds, 240 matches, live Classement, CAF/FIFA calendar, venues, referees, and projected team sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

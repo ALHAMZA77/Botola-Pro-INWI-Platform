@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Botola Pro 2027/28 proposed fixture programme — 16 clubs, 30 rounds, 240 matches, kick-off schedule, venues, referees and CAF/FIFA calendar.">
+  <title>Botola Pro Inwi 2027/28 — Fixture Programme</title>
+  <link rel="icon" type="image/png" href="assets/logos/botola-pro.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="glow glow-c"></div>
+    <svg class="pitch-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="lineG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#a855f7" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#c084fc" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#lineG)" stroke-width="1">
+        <circle cx="1220" cy="180" r="290"/>
+        <circle cx="1220" cy="180" r="180"/>
+        <circle cx="1220" cy="180" r="72"/>
+        <path d="M930 180h580M1220 -110v580"/>
+        <rect x="960" y="-80" width="520" height="520" rx="4" transform="rotate(12 1220 180)"/>
+        <path d="M-100 740L700 260M-160 860L640 380"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Botola Pro 2027/28 home">
+        <span class="crest">
+          <img class="crest-img" src="assets/logos/botola-pro.png" alt="Botola Pro Inwi logo">
+        </span>
+        <span class="brand-text">
+          <strong>BOTOLA PRO INWI</strong>
+          <small>2027 / 28 FIXTURE PROGRAMME</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#schedule">Schedule</a>
+        <a href="#classement">Classement</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#officials">Officials</a>
+        <a href="#notes">Notes</a>
+      </nav>
+
+      <a class="nav-cta" href="#schedule">Match Centre <span aria-hidden="true">→</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><img class="hero-league-logo" src="assets/logos/botola-pro.png" alt="Botola Pro logo" onerror="this.remove()"><span class="live-dot"></span> PROPOSED SEASON CALENDAR · ROYAL MOROCCAN FOOTBALL</div>
+          <h1 class="hero-title"><img class="hero-title-logo" src="assets/logos/botola-pro.png" alt="Botola Pro Inwi logo" onerror="this.remove()"><span>Botola Pro<br><span class="gradient-text">2027 / 28</span></span></h1>
+          <p class="hero-lead">
+            The complete 30-round double round-robin fixture programme. Explore every kick-off,
+            stadium, referee and international window in one clean, match-day ready view.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#schedule">Explore match schedule <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#calendar">Season calendar</a>
+          </div>
+          <p class="hero-status">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 6v4.5M10 13.6v.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            Planning model based on the supplied fixture planner — not an official FRMF / LNFP announcement.
+          </p>
+        </div>
+
+        <aside class="spotlight" id="spotlight" aria-label="Opening match spotlight"></aside>
+      </div>
+
+      <div class="container">
+        <div class="stats-strip" id="statsStrip"></div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="section" id="schedule">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">MATCH CENTRE</div>
+            <h2>Fixture Schedule</h2>
+            <p>30 rounds · 8 matches per round. Filter by round, club, day or venue, then switch between match cards and a compact fixture list.</p>
+          </div>
+          <div class="head-aside" id="headAside"></div>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-top">
+            <div class="field field-round">
+              <label for="roundSelect">Round</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="prevRound" aria-label="Previous round">‹</button>
+                <select id="roundSelect" aria-label="Select round"></select>
+                <button type="button" class="step-btn" id="nextRound" aria-label="Next round">›</button>
+              </div>
+            </div>
+
+            <div class="field field-club">
+              <label for="clubSelect">Club</label>
+              <select id="clubSelect" aria-label="Filter by club"></select>
+            </div>
+
+            <div class="field field-day">
+              <label>Match day</label>
+              <div class="segmented" id="dayFilter" role="group" aria-label="Filter by day">
+                <button type="button" class="seg active" data-day="all">All</button>
+                <button type="button" class="seg" data-day="Friday">Fri</button>
+                <button type="button" class="seg" data-day="Saturday">Sat</button>
+                <button type="button" class="seg" data-day="Sunday">Sun</button>
+              </div>
+            </div>
+
+            <div class="field field-search">
+              <label for="searchInput">Search</label>
+              <div class="search-wrap">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <input id="searchInput" type="search" placeholder="Team, stadium, city, referee…" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field field-view">
+              <label>View</label>
+              <div class="segmented" id="viewToggle" role="group" aria-label="Schedule layout">
+                <button type="button" class="seg active" data-view="cards">Cards</button>
+                <button type="button" class="seg" data-view="table">List</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="round-strip-wrap">
+            <div class="round-strip" id="roundStrip" role="tablist" aria-label="Jump to round"></div>
+          </div>
+        </div>
+
+        <div class="schedule-toolbar">
+          <div class="result-count" id="resultCount"></div>
+          <div class="toolbar-actions">
+            <span class="legend-item"><i class="legend-dot caf"></i> CAF rest planning</span>
+            <span class="legend-item"><i class="legend-dot sim"></i> Simultaneous kick-off</span>
+            <button type="button" class="text-btn" id="expandToggle">Collapse all rounds</button>
+            <button type="button" class="text-btn" id="resetFilters">Reset filters</button>
+          </div>
+        </div>
+
+        <div id="scheduleOutput" class="schedule-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CLASSEMENT -->
+    <section class="section" id="classement">
+      <div class="container">
+        <div class="section-head">
+          <div class="head-with-logo">
+            <img class="section-league-logo" src="assets/logos/botola-pro.png" alt="Botola Pro logo" onerror="this.remove()">
+            <div>
+              <div class="section-kicker">LEAGUE TABLE · 16 CLUBS</div>
+              <h2>Classement</h2>
+              <p>Live standings calculated from the scores you enter. No results are pre-filled — this is a proposed 2027/28 season awaiting kick-off.</p>
+            </div>
+          </div>
+          <div class="head-aside" id="classementStatus"></div>
+        </div>
+
+        <div class="classement-grid">
+          <div class="panel table-panel">
+            <div class="panel-head">
+              <h3>Botola Pro Standings</h3>
+              <span class="pill pill-soft" id="tableMode">Pre-season table</span>
+            </div>
+            <div class="standings-wrap">
+              <table class="standings-table">
+                <thead>
+                  <tr>
+                    <th class="col-pos">#</th>
+                    <th class="col-club sortable" data-sort="name">Club <i>↕</i></th>
+                    <th class="sortable" data-sort="p">P <i>↕</i></th>
+                    <th class="sortable" data-sort="w">W <i>↕</i></th>
+                    <th class="sortable" data-sort="d">D <i>↕</i></th>
+                    <th class="sortable" data-sort="l">L <i>↕</i></th>
+                    <th class="sortable" data-sort="gf">GF <i>↕</i></th>
+                    <th class="sortable" data-sort="ga">GA <i>↕</i></th>
+                    <th class="sortable" data-sort="gd">GD <i>↕</i></th>
+                    <th class="sortable col-pts" data-sort="pts">Pts <i>↕</i></th>
+                  </tr>
+                </thead>
+                <tbody id="standingsBody"></tbody>
+              </table>
+            </div>
+            <div class="standings-legend">
+              <span><i class="zone-bar ucl"></i> Champions League places (1–2, illustrative)</span>
+              <span><i class="zone-bar cup"></i> Confederation Cup places (3–4, illustrative)</span>
+              <span><i class="zone-bar rel"></i> Relegation (15–16, illustrative)</span>
+            </div>
+            <p class="panel-footnote">3 points for a win, 1 for a draw. Continental and relegation zones are illustrative only — no official 2027/28 rules or results are assumed.</p>
+          </div>
+
+          <div class="panel results-panel">
+            <div class="panel-head">
+              <h3>Enter Match Results</h3>
+              <span class="panel-count" id="resultsProgress">0 / 240</span>
+            </div>
+            <div class="results-round">
+              <label for="resultsRoundSelect">Round</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="prevResultRound" aria-label="Previous result round">‹</button>
+                <select id="resultsRoundSelect" aria-label="Select round for score entry"></select>
+                <button type="button" class="step-btn" id="nextResultRound" aria-label="Next result round">›</button>
+              </div>
+            </div>
+            <div class="results-list" id="resultsList"></div>
+            <div class="results-actions">
+              <button type="button" class="text-btn" id="clearResults">Clear all results</button>
+              <span class="results-progress-bar"><i id="resultsProgressBar"></i></span>
+            </div>
+            <p class="panel-footnote">Scores are saved locally in your browser only. Enter both sides of a fixture to include it in the Classement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="section section-alt" id="calendar">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">COMPETITION WINDOWS</div>
+            <h2>Season Calendar</h2>
+            <p>CAF interclub dates, FIFA international breaks and proposed Coupe du Trône windows mapped around the 30 league rounds.</p>
+          </div>
+        </div>
+
+        <div class="calendar-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>CAF &amp; FIFA International Calendar</h3>
+              <span class="panel-count" id="cafCount"></span>
+            </div>
+            <div class="timeline" id="cafTimeline"></div>
+          </div>
+
+          <div class="calendar-side">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Coupe du Trône</h3>
+                <span class="pill pill-soft">Proposed windows</span>
+              </div>
+              <div class="cup-list" id="cupList"></div>
+              <p class="panel-footnote">Planning placeholders only — FRMF has not published a 2027/28 draw or official dates.</p>
+            </div>
+
+            <div class="panel kickoff-panel">
+              <div class="panel-head">
+                <h3>Weekly Kick-off Pattern</h3>
+              </div>
+              <div class="kickoff-list" id="kickoffList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLUBS -->
+    <section class="section" id="clubs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">THE 16 CLUBS</div>
+            <h2>Clubs &amp; Home Stadiums</h2>
+            <p>Double round-robin: every club plays 15 home and 15 away fixtures. Venues are based on 2026/27 references and planning assumptions.</p>
+          </div>
+          <div class="filter-pills" id="clubCompetitionFilter" role="group" aria-label="Filter clubs by competition"></div>
+        </div>
+        <div class="clubs-grid" id="clubsGrid"></div>
+      </div>
+    </section>
+
+    <!-- OFFICIALS -->
+    <section class="section section-alt" id="officials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">MATCH OFFICIALS</div>
+            <h2>Moroccan Referee Pool</h2>
+            <p>Real Moroccan officials from the published 2027 FIFA international list used for the simulated match-by-match assignments in this planner.</p>
+          </div>
+        </div>
+        <div class="officials-panel panel">
+          <div class="referee-grid" id="refereeGrid"></div>
+          <p class="panel-footnote">Individual 2027/28 Botola appointments are not official — FRMF designations must replace these proposed assignments before publication.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="section" id="notes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">BEFORE YOU USE THIS SCHEDULE</div>
+            <h2>Planning Notes &amp; Sources</h2>
+            <p>Key assumptions behind the fixture model, carried directly from the source workbook.</p>
+          </div>
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+        <div class="sources-panel panel" id="sourcesPanel"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-mark"><img class="footer-logo" src="assets/logos/botola-pro.png" alt="" onerror="this.remove()"> BOTOLA PRO INWI <em>27/28</em></span>
+        <p>Proposed fixture programme · 16 clubs · 30 rounds · 240 matches.<br>Not an official FRMF / LNFP fixture announcement.</p>
+      </div>
+      <div class="footer-meta" id="footerMeta"></div>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="matchModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head" id="modalHead"></div>
+      <div class="modal-tabs" id="modalTabs" role="tablist">
+        <button type="button" class="active" data-sheet-tab="xi">Projected XI &amp; formations</button>
+        <button type="button" data-sheet-tab="squads">Full squads &amp; coaches</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="squads.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
